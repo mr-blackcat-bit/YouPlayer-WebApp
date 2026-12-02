@@ -1,0 +1,148 @@
+<theme title="Microsoft Holiday 2001" id="Globe" author="Tattoo Media" version="1.8" copyright="(c)2000, 2001 Tattoo Media, Inc. All rights reserved.">
+	<!--designer: robert chrestensen developer: don olson-->
+	<view id="Globe" width="711" backgroundColor="none" height="554" titleBar="false" resizable="false" scriptFile="msholiday.js;res://wmploc.dll/RT_TEXT/#132;" timerInterval="333" onload="Init();" onTimer="OnTimerTick();">
+		<player PlayState_onchange="OnPlayStateChange();" OpenState_onchange="OnOpenStateChange();"/>
+		<!-- globe top -->
+		<subview id="top" zIndex="0" backgroundImage="snow2.gif" transparencyColor="#FF00FF" left="266" top="0" width="250" height="211" visible="true">
+			<button id="smallViewSwitch" image="transparent.gif" tiled="true" transparencyColor="#333333" left="28" top="167" width="35" height="35" onclick="theme.currentViewID='gingerbread';saveVars();" upToolTip="Switch to the Gingerbread House" cursor="hand"/>
+			<button id="WMWebsite" image="transparent.gif" tiled="true" transparencyColor="#333333" left="108" top="45" width="43" height="40" onclick="player.launchURL('http://windowsmedia.com/mediaguide/default.asp');" upToolTip="Visit WindowsMedia.com!" cursor="hand"/>
+		</subview>
+		<!-- globe base -->
+		<subview id="base" zIndex="1" backgroundImage="gl_base2.gif" transparencyColor="#333333" left="221" top="208" width="335" height="151" visible="true">
+			<button id="strLink" image="transparent.gif" tiled="true" transparencyColor="#333333" left="37" top="5" width="83" height="17" onclick="player.launchURL('http://music.windowsmedia.msn.com/Genre/stations.aspx/?subcategory=53');" upToolTip="Listen to free Holiday Music!" cursor="Hand"/>
+			<button id="btnPlay" image="transparent.gif" tiled="true" transparencyColor="#333333" left="212" top="6" width="24" height="16" onclick="Play();" upToolTip="Play" cursor="hand" enabled="wmpenabled:player.controls.play"/>
+			<button id="btnPause" image="gl_pause.bmp" tiled="true" transparencyColor="#333333" left="212" top="6" width="17" height="15" onclick="Pause()" upToolTip="Pause" cursor="hand" visible="false" enabled="wmpenabled:player.controls.pause"/>
+			<button id="btnStop" image="transparent.gif" tiled="true" transparencyColor="#333333" left="236" top="6" width="21" height="15" onclick="Stop()" upToolTip="Stop" cursor="hand" enabled="wmpenabled:player.controls.stop"/>
+			<button id="btnNext" image="transparent.gif" tiled="true" transparencyColor="#333333" left="259" top="3" width="17" height="16" onclick="jscript:player.controls.next()" upToolTip="Next" cursor="hand" enabled="wmpenabled:player.controls.next"/>
+			<button id="btnPrev" image="transparent.gif" tiled="true" transparencyColor="#333333" left="278" top="1" width="13" height="16" onclick="jscript:player.controls.previous()" upToolTip="Previous" cursor="hand" enabled="wmpenabled:player.controls.previous"/>
+			<button id="btnEQ" image="transparent.gif" tiled="true" transparencyColor="#333333" left="305" top="51" width="16" height="12" onclick="eqLayer.visible=!eqLayer.visible;" upToolTip="Open Equalizer" cursor="hand"/>
+			<button id="btnViz" image="transparent.gif" tiled="true" transparencyColor="#333333" left="152" top="1" width="24" height="24" onclick="vizLayer.visible=!vizLayer.visible;vizTop.visible=!vizTop.visible;vEffects.next()" upToolTip="Display Visualizations" cursor="hand"/>
+			<button id="prevViz" image="transparent.gif" tiled="true" transparencyColor="#333333" left="140" top="6" width="13" height="13" onclick="vEffects.previous()" upToolTip="Previous Visualization" cursor="hand"/>
+			<button id="nextViz" image="transparent.gif" tiled="true" transparencyColor="#333333" left="176" top="6" width="13" height="13" onclick="vEffects.next()" upToolTip="Next Visualization" cursor="hand"/>
+			<button id="btnPl" image="transparent.gif" tiled="true" transparencyColor="#333333" left="23" top="51" width="16" height="12" onclick="PLLayer.visible=!PLLayer.visible;" upToolTip="Open Playlist" cursor="hand"/>
+			<button id="smViewSwitch" image="transparent.gif" tiled="true" transparencyColor="#333333" left="260" top="84" width="15" height="13" onclick="theme.currentViewID='gingerbread';saveVars();" upToolTip="Switch to the Gingerbread House" cursor="hand"/>
+			<button id="motherShip" image="transparent.gif" tiled="true" transparencyColor="#333333" left="278" top="84" width="19" height="13" onclick="saveVars();view.returnToMediaCenter();" upToolTip="Return to Full Mode" cursor="hand"/>
+			<button id="minimize" image="transparent.gif" tiled="true" transparencyColor="#333333" left="300" top="84" width="13" height="13" onclick="view.minimize();" upToolTip="Minimize" cursor="hand"/>
+			<button id="exit" image="transparent.gif" tiled="true" transparencyColor="#333333" left="315" top="82" width="13" height="13" onclick="OnClose();" upToolTip="Close" cursor="hand"/>
+			<button id="Website" image="transparent.gif" tiled="true" transparencyColor="#333333" left="7" top="73" width="68" height="24" onclick="player.launchURL('http://music.windowsmedia.msn.com/Default.aspx');" upToolTip="Visit music.windowsmedia.com!" cursor="hand"/>
+			<!-- Volume slider -->
+			<slider id="Volume" zIndex="1" left="120" top="79" width="100" height="11" transparencyColor="#333333" toolTip="Volume" thumbImage="gl_volball.bmp" borderSize="7" min="0" max="100" value="wmpprop:player.settings.volume" value_onchange="player.settings.volume=value;player.settings.mute=false;" direction="horizontal"/>
+			<!-- Custom Slider -->
+			<slider id="seek" zindex="1" left="91" top="58" width="143" height="6" transparencyColor="#333333" toolTip="Seek" direction="Horizontal" thumbImage="gl_progBall.bmp" borderSize="8" min="0" max="wmpprop:player.currentmedia.duration" value="wmpprop:player.controls.currentPosition" onDragEnd="player.controls.currentposition=value;"/>
+			<!-- Media source text -->
+			<text id="tNet" left="131" top="27" width="20" toolTip="Media is streaming from the Internet" foregroundColor="#FFFFCC" fontSize="6" fontFace="Verdana" fontStyle="bold" justification="left" value="net" visible="true"/>
+			<text id="tLocal" left="jscript:tNet.left+22" top="jscript:tNet.top" width="50" toolTip="Media is playing off local drive" foregroundColor="#FFFFCC" fontSize="6" fontFace="Verdana" fontStyle="bold" justification="left" value="local" visible="true"/>
+			<text id="tCD" left="jscript:tNet.left+49" top="jscript:tNet.top" width="25" toolTip="An Audio CD is playing." foregroundColor="#FFFFCC" fontSize="6" fontFace="Verdana" fontStyle="bold" justification="left" value="cd" visible="true"/>
+			<text id="metadataBufferingProg" left="108" top="40" width="20" toolTip="Buffering Progress" foregroundColor="#FFFFCC" fontSize="6" fontFace="Verdana" fontStyle="normal" justification="right" value="wmpprop:player.network.bufferingProgress" visible="true"/>
+			<text id="tBufferPercent" left="jscript:metadataBufferingProg.left+22" top="jscript:metadataBufferingProg.top" width="20" toolTip="Buffering Progress" foregroundColor="#FFFFCC" fontSize="6" fontFace="Verdana" justification="left" value="%" visible="true"/>
+			<text id="tBandWidth" left="jscript:tBufferPercent.left+15" top="jscript:metadataBufferingProg.top" width="15" toolTip="Network Bandwidth" foregroundColor="#FFFFCC" fontSize="6" fontFace="Verdana" justification="left" value="@" visible="true"/>
+			<text id="metadataBandWidth2" left="jscript:tBandWidth.left+10" top="jscript:metadataBufferingProg.top" width="25" toolTip="Network Bandwidth" foregroundColor="#FFFFCC" fontSize="6" fontFace="Verdana" fontStyle="normal" justification="right" value="5" visible="true"/>
+			<text id="tBandWidthUnits" left="jscript:metadataBandWidth2.left+35" top="jscript:tBandWidth.top" width="30" toolTip="Network Bandwidth" foregroundColor="#FFFFCC" fontSize="6" fontFace="Verdana" justification="left" value="kbps" visible="true"/>
+			<text id="metadataTime3" left="220" top="40" width="30" toolTip="Current playing time" foregroundColor="#FFFFCC" fontSize="6" fontFace="Verdana" justification="left" value="wmpprop:player.controls.currentPositionString" visible="true"/>
+		</subview>
+		<!-- Video screen -->
+		<subview id="video" zIndex="-1" backgroundImage="gl_video.gif" transparencyColor="#333333" left="270" top="220" width="235" height="296" visible="false">
+			<button id="btnFullScreen" image="transparent.gif" tiled="true" transparencyColor="#333333" left="27" top="97" width="20" height="20" onclick="videoScreen.fullScreen=true;" upToolTip="View video full screen" cursor="hand"/>
+			<video id="videoScreen" zIndex="1" left="28" top="133" width="183" height="132" OnVideoStart="StartVideo();" OnVideoEnd="EndVideo();" visible="true" enabled="true" stretchToFit="true" backgroundColor="black"/>
+		</subview>
+		<!--Playlist-->
+		<subview id="PLLayer" zIndex="-2" backgroundImage="gl_playlist.gif" transparencyColor="#333333" left="28" top="38" width="277" height="189" onEndMove="onEndPLMove()" visible="false">
+			<playlist id="PLList" zIndex="1" left="16" top="19" width="213" height="147" backgroundColor="#052806" itemPlayingBackgroundColor="#FFFFFF" foregroundColor="#FFFFCC" columnsVisible="false" columns="name=Name;Duration=Time" editbuttonsvisible="false" movebuttonsvisible="false" toolbarMargin="0" toolbarVisible="true" playlistItemsVisible="true" visible="true" itemPlayingColor="red"/>
+		</subview>
+		<!--Visualization-->
+		<subview id="vizLayer" zIndex="3" left="268" top="2" width="244" height="210" visible="false">
+			<effects id="vEffects" zIndex="4" clippingImage="gl_vizmask.gif" clippingcolor="#333333" transparencyColor="black" left="0" top="0" width="244" height="220" allowAll="true" visible="true" horizontalAlignment="stretch" verticalAlignment="stretch" windowed="false"/>
+		</subview>
+		<subview id="vizTop" zIndex="5" left="268" top="2" width="244" height="224" visible="false" backgroundImage="copy-of-no_snow2.gif" transparencyColor="#FF00FF">
+			<button id="smallViewSwitch2" image="transparent.gif" tiled="true" transparencyColor="#333333" left="28" top="167" width="35" height="35" onclick="theme.currentViewID='gingerbread';Init();" upToolTip="Switch Views" cursor="hand"/>
+			<button id="WMWebsite2" image="transparent.gif" tiled="true" transparencyColor="#333333" left="108" top="45" width="43" height="40" onclick="player.launchURL('http://windowsmedia.com/');" upToolTip="Visit WindowsMedia.com" cursor="hand"/>
+		</subview>
+		<!--Equalizer-->
+		<subview id="eqLayer" zIndex="-3" backgroundImage="gl_eq.gif" transparencyColor="#333333" left="410" top="68" width="279" height="161" upToolTip="Graphic Equalizer" visible="false">
+			<!-- Equalizer Sliders -->
+			<equalizerSettings id="eq" enable="true"/>
+			<slider id="eq1" borderSize="6" height="90" width="10" left="115" top="42" thumbImage="gl_eqBall.bmp" transparencyColor="#333333" min="-20" max="20" value="wmpprop:eq.gainLevel1" value_onchange="eq.gainLevel1=value;" direction="vertical" ToolTip="Graphic Equalizer" onclick="clearHighlight();"/>
+			<slider id="eq2" borderSize="6" height="90" width="10" left="jscript:eq1.left+15" top="jscript:eq1.top;" thumbImage="gl_eqBall.bmp" transparencyColor="#333333" min="-20" max="20" value="wmpprop:eq.gainLevel2" value_onchange="eq.gainLevel2=value" direction="vertical" ToolTip="Graphic Equalizer" onclick="clearHighlight();"/>
+			<slider id="eq3" borderSize="6" height="90" width="10" left="jscript:eq2.left+15" top="jscript:eq1.top;" thumbImage="gl_eqBall.bmp" transparencyColor="#333333" min="-20" max="20" value="wmpprop:eq.gainLevel3" value_onchange="eq.gainLevel3=value;" direction="vertical" ToolTip="Graphic Equalizer" onclick="clearHighlight();"/>
+			<slider id="eq4" borderSize="6" height="90" width="10" left="jscript:eq3.left+15" top="jscript:eq1.top;" thumbImage="gl_eqBall.bmp" transparencyColor="#333333" min="-20" max="20" value="wmpprop:eq.gainLevel4" value_onchange="eq.gainLevel4=value;" direction="vertical" ToolTip="Graphic Equalizer" onclick="clearHighlight();"/>
+			<slider id="eq5" borderSize="6" height="90" width="10" left="jscript:eq4.left+15" top="jscript:eq1.top;" thumbImage="gl_eqBall.bmp" transparencyColor="#333333" min="-20" max="20" value="wmpprop:eq.gainLevel5" value_onchange="eq.gainLevel5=value;" direction="vertical" ToolTip="Graphic Equalizer" onclick="clearHighlight();"/>
+			<slider id="eq6" borderSize="6" height="90" width="10" left="jscript:eq5.left+15" top="jscript:eq1.top;" thumbImage="gl_eqBall.bmp" transparencyColor="#333333" min="-20" max="20" value="wmpprop:eq.gainLevel6" value_onchange="eq.gainLevel6=value;" direction="vertical" ToolTip="Graphic Equalizer" onclick="clearHighlight();"/>
+			<slider id="eq7" borderSize="6" height="90" width="10" left="jscript:eq6.left+15" top="jscript:eq1.top;" thumbImage="gl_eqBall.bmp" transparencyColor="#333333" min="-20" max="20" value="wmpprop:eq.gainLevel7" value_onchange="eq.gainLevel7=value;" direction="vertical" ToolTip="Graphic Equalizer" onclick="clearHighlight();"/>
+			<slider id="eq8" borderSize="6" height="90" width="10" left="jscript:eq7.left+15" top="jscript:eq1.top;" thumbImage="gl_eqBall.bmp" transparencyColor="#333333" min="-20" max="20" value="wmpprop:eq.gainLevel8" value_onchange="eq.gainLevel8=value;" direction="vertical" ToolTip="Graphic Equalizer" onclick="clearHighlight();"/>
+			<slider id="eq9" borderSize="6" height="90" width="10" left="jscript:eq8.left+15" top="jscript:eq1.top;" thumbImage="gl_eqBall.bmp" transparencyColor="#333333" min="-20" max="20" value="wmpprop:eq.gainLevel9" value_onchange="eq.gainLevel9=value;" direction="vertical" ToolTip="Graphic Equalizer" onclick="clearHighlight();"/>
+			<slider id="eq10" borderSize="6" height="90" width="10" left="jscript:eq9.left+15" top="jscript:eq1.top;" thumbImage="gl_eqBall.bmp" transparencyColor="#333333" min="-20" max="20" value="wmpprop:eq.gainLevel10" value_onchange="eq.gainLevel10=value;" direction="vertical" ToolTip="Graphic Equalizer" onclick="clearHighlight();"/>
+			<button id="btnEQReset" image="transparent.gif" transparencyColor="#333333" left="115" top="21" width="48" height="12" onclick="resetEqualizerSettings();" cursor="Hand" upToolTip="Reset EQ"/>
+		</subview>
+	</view>
+	<view id="gingerbread" backgroundColor="none" width="806" height="564" titleBar="false" resizable="false" scriptFile="gingerbread.js;res://wmploc.dll/RT_TEXT/#132;" timerInterval="333" onload="Init();" onTimer="OnTimerTick();">
+		<player PlayState_onchange="OnPlayStateChange();" OpenState_onchange="OnOpenStateChange();"/>
+		<!-- opening background -->
+		<subview id="largebody" zIndex="0" backgroundImage="hou_main2.bmp" transparencyColor="#333333" left="251" top="18" width="362" height="380" visible="true">
+			<button id="strLink" image="transparent.gif" tiled="true" transparencyColor="#333333" left="160" top="110" width="83" height="24" onclick="player.launchURL('http://music.windowsmedia.msn.com/Genre/stations.aspx/?subcategory=53');" upToolTip="Listen to free Holiday Music!" cursor="Hand"/>
+			<button id="btnPlay" image="transparent.gif" tiled="true" transparencyColor="#333333" left="148" top="194" width="24" height="24" onclick="Play();" upToolTip="Play" cursor="hand" enabled="wmpenabled:player.controls.play"/>
+			<button id="btnPause" image="house_pause.bmp" tiled="true" transparencyColor="#333333" left="152" top="196" width="21" height="21" onclick="Pause()" upToolTip="Pause" cursor="hand" visible="false" enabled="wmpenabled:player.controls.pause"/>
+			<button id="btnStop" image="transparent.gif" tiled="true" transparencyColor="#333333" left="176" top="194" width="24" height="24" onclick="Stop()" upToolTip="Stop" cursor="hand" enabled="wmpenabled:player.controls.stop"/>
+			<button id="btnNext" image="transparent.gif" tiled="true" transparencyColor="#333333" left="204" top="193" width="24" height="24" onclick="jscript:player.controls.next()" upToolTip="Next" cursor="hand" enabled="wmpenabled:player.controls.next"/>
+			<button id="btnPrev" image="transparent.gif" tiled="true" transparencyColor="#333333" left="232" top="191" width="24" height="24" onclick="jscript:player.controls.previous()" upToolTip="Previous" cursor="hand" enabled="wmpenabled:player.controls.previous"/>
+			<button id="btnEject" image="transparent.gif" tiled="true" transparencyColor="#333333" left="389" top="204" width="30" height="19" onclick="player.URL = theme.openDialog('FILE_OPEN','FILES_ALLMEDIA');" upToolTip="Open a Media File" cursor="hand"/>
+			<button id="switchView" image="nose_glow.gif" tiled="true" transparencyColor="#333333" left="34" top="305" width="21" height="20" onclick="theme.currentViewID='globe';saveVars();" upToolTip="Switch to the Snow Globe" cursor="hand"/>
+			<button id="swView" image="transparent.gif" tiled="true" transparencyColor="#333333" left="97" top="327" width="24" height="24" onclick="theme.currentViewID='globe';saveVars();" upToolTip="Switch to the Snow Globe" cursor="hand"/>
+			<button id="motherShip" image="transparent.gif" tiled="true" transparencyColor="#333333" left="129" top="324" width="24" height="24" onclick="saveVars();view.returnToMediaCenter();" upToolTip="Return to Full Mode" cursor="hand"/>
+			<button id="minimize" image="transparent.gif" tiled="true" transparencyColor="#333333" left="247" top="306" width="24" height="24" onclick="view.minimize();" upToolTip="Minimize" cursor="hand"/>
+			<button id="exit" image="transparent.gif" tiled="true" transparencyColor="#333333" left="277" top="300" width="24" height="24" onclick="OnClose();" upToolTip="Close" cursor="hand"/>
+			<button id="Website" image="transparent.gif" tiled="true" transparencyColor="#333333" left="97" top="195" width="50" height="43" onclick="player.launchURL('http://windowsmedia.com/mediaguide/default.asp');" upToolTip="Visit WindowsMedia.com!" cursor="hand"/>
+			<button id="wSite" image="transparent.gif" tiled="true" transparencyColor="#333333" left="97" top="295" width="70" height="24" onclick="player.launchURL('http://music.windowsmedia.msn.com/Default.aspx');" upToolTip="Visit music.windowsmedia.com!" cursor="hand"/>
+			<slider id="Volume" zIndex="5" left="70" top="224" width="15" height="84" transparencyColor="#333333" toolTip="Volume" thumbImage="hou_volslider.bmp" borderSize="7" min="0" max="100" value="wmpprop:player.settings.volume" value_onchange="player.settings.volume=value;player.settings.mute=false;" direction="vertical"/>
+			<!-- Volume slider -->
+			<!--Position Slider -->
+			<slider id="seek" zindex="1" left="141" top="166" width="114" height="9" toolTip="Seek" direction="Horizontal" thumbImage="hou_progressBall.bmp" transparencyColor="#333333" borderSize="8" min="0" max="wmpprop:player.currentmedia.duration" value="wmpprop:player.controls.currentPosition" onDragEnd="player.controls.currentposition=value;"/>
+			<!-- Media source text -->
+			<text id="tNet" left="265" top="181" width="20" toolTip="Media is streaming from the Internet" foregroundColor="#FFFFFF" fontSize="7" fontFace="Verdana" justification="left" value="net" visible="true" fontStyle="bold"/>
+			<text id="tLocal" left="jscript:tNet.left+5" top="jscript:tNet.top+12" width="50" toolTip="Media is playing off local drive" foregroundColor="#FFFFFF" fontSize="7" fontFace="Verdana" justification="left" value="local" visible="true" fontStyle="bold"/>
+			<text id="tCD" left="jscript:tNet.left+10" top="jscript:tNet.top+24" width="25" toolTip="An Audio CD is playing." foregroundColor="#FFFFFF" fontSize="7" fontFace="Verdana" justification="left" value="cd" visible="true" fontStyle="bold"/>
+			<text id="metadataBufferingProg" left="135" top="148" width="20" toolTip="Buffering Progress" foregroundColor="#FFFFFF" fontSize="6" fontFace="Verdana" justification="right" value="wmpprop:player.network.bufferingProgress" visible="true" fontStyle="normal"/>
+			<text id="tBufferPercent" left="jscript:metadataBufferingProg.left+21" top="jscript:metadataBufferingProg.top" width="20" toolTip="Buffering Progress" foregroundColor="#FFFFFF" fontSize="6" fontFace="Verdana" justification="left" value="%" visible="true" fontStyle="normal"/>
+			<text id="tBandWidth" left="jscript:tBufferPercent.left+10" top="jscript:metadataBufferingProg.top" width="15" toolTip="Network Bandwidth" foregroundColor="#FFFFFF" fontSize="6" fontFace="Verdana" justification="left" value="@" visible="true" fontStyle="normal"/>
+			<text id="metadataBandWidth2" left="jscript:tBandWidth.left+10" top="jscript:metadataBufferingProg.top" width="20" toolTip="Network Bandwidth" foregroundColor="#FFFFFF" fontSize="6" fontFace="Verdana" justification="right" value="5" visible="true" fontStyle="normal"/>
+			<text id="tBandWidthUnits" left="jscript:metadataBandWidth2.left+25" top="jscript:metadataBufferingProg.top" width="20" toolTip="Network Bandwidth" foregroundColor="#FFFFFF" fontSize="6" fontFace="Verdana" justification="left" value="kbps" visible="true" fontStyle="normal"/>
+			<text id="metadataTime3" left="230" top="148" width="60" toolTip="Current playing time" foregroundColor="#FFFFFF" fontSize="6" fontFace="Verdana" justification="left" value="wmpprop:player.controls.currentPositionString" visible="true" fontStyle="normal"/>
+			<!-- Visual Effects -->
+			<effects id="vEffects" zIndex="1" left="142" top="70" width="186" height="127" allowAll="true" visible="false" horizontalAlignment="stretch" verticalAlignment="stretch" windowed="false"/>
+		</subview>
+		<!--Animation Layers-->
+		<subview id="flame_ani" zIndex="1" backgroundImage="hou_fire.gif" transparencyColor="#333333" left="342" top="248" width="205" height="65" visible="true">
+			<button id="btnPl" image="transparent.gif" tiled="true" transparencyColor="#333333" left="0" top="14" width="23" height="24" onclick="jscript:playListLayer.visible=!playListLayer.visible" upToolTip="Open Playlist" cursor="hand"/>
+			<button id="btnEQ" image="transparent.gif" tiled="true" transparencyColor="#333333" left="40" top="13" width="24" height="24" onclick="jscript:eqLayer.visible=!eqLayer.visible" upToolTip="Open Equalizer" cursor="hand"/>
+			<button id="btnViz" image="transparent.gif" tiled="true" transparencyColor="#333333" left="150" top="1" width="24" height="24" onclick="hideShowViz();hvEffects.visible=true;hvEffects.next();" upToolTip="Display Visualizations" cursor="hand"/>
+			<button id="nextViz" image="transparent.gif" tiled="true" transparencyColor="#333333" left="192" top="0" width="24" height="24" onclick="hvEffects.next()" upToolTip="Next Visualization" cursor="hand"/>
+		</subview>
+		<!--Viz Layer-->
+		<subview id="vizLayer" zIndex="7" left="268" top="198" width="300" height="220" visible="false">
+			<effects id="hvEffects" zIndex="4" clippingImage="house_viz.gif" clippingcolor="#333333" transparencyColor="black" left="93" top="53" width="170" height="91" allowAll="true" visible="true" horizontalAlignment="stretch" verticalAlignment="stretch" windowed="false"/>
+		</subview>
+		<!--Playlist Drawer-->
+		<subview id="playListLayer" zIndex="-1" backgroundImage="hou_playlist.gif" transparencyColor="#333333" left="311" top="338" width="243" height="221" visible="false">
+			<playlist id="PLList" zIndex="1" left="39" top="45" width="168" height="141" backgroundColor="#DD9C66" itemPlayingBackgroundColor="#DD9C66" foregroundColor="#FFFFCC" columnsVisible="false" columns="name=Name;Duration=Time" editbuttonsvisible="false" movebuttonsvisible="false" toolbarMargin="0" toolbarVisible="true" playlistItemsVisible="true" visible="true" itemPlayingColor="green"/>
+		</subview>
+		<!--EQ Drawer-->
+		<subview id="eqLayer" zIndex="-1" backgroundImage="hou_eq.gif" transparencyColor="#333333" left="542" top="196" width="253" height="159" upToolTip="Graphic Equalizer" visible="false">
+			<equalizerSettings id="eq" enable="true"/>
+			<slider id="eq1" borderSize="6" width="9" height="64" left="70" top="42" thumbImage="hou_eqSlider.bmp" transparencyColor="#333333" min="-20" max="20" value="wmpprop:eq.gainLevel1" value_onchange="eq.gainLevel1=value;" direction="vertical" ToolTip="Graphic Equalizer" onclick="clearHighlight();"/>
+			<slider id="eq2" borderSize="6" width="9" height="64" left="jscript:eq1.left+eqSpacer" top="jscript:eq1.top" thumbImage="hou_eqSlider.bmp" transparencyColor="#333333" min="-20" max="20" value="wmpprop:eq.gainLevel2" value_onchange="eq.gainLevel2=value;" direction="vertical" ToolTip="Graphic Equalizer" onclick="clearHighlight();"/>
+			<slider id="eq3" borderSize="6" width="9" height="64" left="jscript:eq2.left+eqSpacer" top="jscript:eq1.top" thumbImage="hou_eqSlider.bmp" transparencyColor="#333333" min="-20" max="20" value="wmpprop:eq.gainLevel3" value_onchange="eq.gainLevel3=value;" direction="vertical" ToolTip="Graphic Equalizer" onclick="clearHighlight();"/>
+			<slider id="eq4" borderSize="6" width="9" height="64" left="jscript:eq3.left+eqSpacer" top="jscript:eq1.top;" thumbImage="hou_eqSlider.bmp" transparencyColor="#333333" min="-20" max="20" value="wmpprop:eq.gainLevel4" value_onchange="eq.gainLevel4=value;" direction="vertical" ToolTip="Graphic Equalizer" onclick="clearHighlight();"/>
+			<slider id="eq5" borderSize="6" width="9" height="64" left="jscript:eq4.left+eqSpacer" top="jscript:eq1.top;" thumbImage="hou_eqSlider.bmp" transparencyColor="#333333" min="-20" max="20" value="wmpprop:eq.gainLevel5" value_onchange="eq.gainLevel5=value;" direction="vertical" ToolTip="Graphic Equalizer" onclick="clearHighlight();"/>
+			<slider id="eq6" borderSize="6" width="9" height="64" left="jscript:eq5.left+eqSpacer" top="jscript:eq1.top;" thumbImage="hou_eqSlider.bmp" transparencyColor="#333333" min="-20" max="20" value="wmpprop:eq.gainLevel6" value_onchange="eq.gainLevel6=value;" direction="vertical" ToolTip="Graphic Equalizer" onclick="clearHighlight();"/>
+			<slider id="eq7" borderSize="6" width="9" height="64" left="jscript:eq6.left+eqSpacer" top="jscript:eq1.top;" thumbImage="hou_eqSlider.bmp" transparencyColor="#333333" min="-20" max="20" value="wmpprop:eq.gainLevel7" value_onchange="eq.gainLevel7=value;" direction="vertical" ToolTip="Graphic Equalizer" onclick="clearHighlight();"/>
+			<slider id="eq8" borderSize="6" width="9" height="64" left="jscript:eq7.left+eqSpacer" top="jscript:eq1.top;" thumbImage="hou_eqSlider.bmp" transparencyColor="#333333" min="-20" max="20" value="wmpprop:eq.gainLevel8" value_onchange="eq.gainLevel8=value;" direction="vertical" ToolTip="Graphic Equalizer" onclick="clearHighlight();"/>
+			<slider id="eq9" borderSize="6" width="9" height="64" left="jscript:eq8.left+eqSpacer" top="jscript:eq1.top;" thumbImage="hou_eqSlider.bmp" transparencyColor="#333333" min="-20" max="20" value="wmpprop:eq.gainLevel9" value_onchange="eq.gainLevel9=value;" direction="vertical" ToolTip="Graphic Equalizer" onclick="clearHighlight();"/>
+			<slider id="eq10" borderSize="6" width="9" height="64" left="jscript:eq9.left+eqSpacer" top="jscript:eq1.top;" thumbImage="hou_eqSlider.bmp" transparencyColor="#333333" min="-20" max="20" value="wmpprop:eq.gainLevel10" value_onchange="eq.gainLevel10=value;" direction="vertical" ToolTip="Graphic Equalizer" onclick="clearHighlight();"/>
+			<button id="btnEQReset" image="transparent.gif" transparencyColor="#333333" left="167" top="110" width="48" height="12" onclick="resetEqualizerSettings();" cursor="hand" upToolTip="Reset EQ"/>
+		</subview>
+		<!--Video Screen-->
+		<subview id="videoLayer" zIndex="-2" backgroundImage="hou_video.gif" transparencyColor="#333333" left="32" top="190" width="293" height="198" visible="false">
+			<button id="btnFullScreen" image="transparent.gif" tiled="true" transparencyColor="#333333" left="227" top="76" width="24" height="20" onclick="videoScreen.fullScreen=true;" upToolTip="View video full screen" cursor="hand"/>
+			<video id="videoScreen" zIndex="1" left="35" top="30" width="184" height="136" OnVideoStart="StartVideo();" OnVideoEnd="EndVideo();" enabled="true" stretchToFit="true" backgroundColor="black" visible="true"/>
+		</subview>
+	</view>
+</theme>
